@@ -1,0 +1,41 @@
+services:
+  api:
+    build: ./apps/api
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: postgres://Geass:Geass@postgres:5432/Geass
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./apps/api/src:/app/src
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+  
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: Geass
+      POSTGRES_PASSWORD: Geass
+      POSTGRES_DB: Geass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U Geass"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  
+  redis: 
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    
+volumes:
+  pgdata:
