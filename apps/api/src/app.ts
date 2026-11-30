@@ -3,6 +3,8 @@ import { pinoHttp } from "pino-http";
 import { logger } from './config/logger.js';
 import { pool } from "./config/db.js";
 import { redis } from "./config/redis.js";
+import { linksRouter } from "./routes/links.routes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 export const app = express();
 
@@ -18,3 +20,7 @@ app.get('/health', async (req: Request, res: Response) => {
         res.status(503).json({ status: 'unhealthy' });
     }
 });
+
+app.use('/api/links', linksRouter);
+
+app.use(errorHandler);
