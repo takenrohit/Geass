@@ -6,6 +6,7 @@ const schema = z.object({
   LOG_LEVEL: z.string().default('info'),
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().url(),
+  APP_BASE_URL: z.string().url().default('http://localhost:4000'),
 });
 
 export type Env = z.infer<typeof schema>;
