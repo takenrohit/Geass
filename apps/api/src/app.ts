@@ -5,7 +5,8 @@ import { pool } from "./config/db.js";
 import { redis } from "./config/redis.js";
 import { linksRouter } from "./routes/links.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
-
+import { redirectRouter } from "./routes/redirect.routes.js";
+import { notFound } from "./middleware/notFound.js";
 export const app = express();
 
 app.use(pinoHttp({ logger }));
@@ -22,5 +23,6 @@ app.get('/health', async (req: Request, res: Response) => {
 });
 
 app.use('/api/links', linksRouter);
-
+app.use(redirectRouter);
+app.use(notFound);
 app.use(errorHandler);
