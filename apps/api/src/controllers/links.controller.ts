@@ -1,7 +1,9 @@
-import type { Request, Response } from 'express';
+import type { Request, Response, NextFunction } from 'express';
 import { env } from '../config/env.js';
-import { createLink } from '../services/link.service.js';
+import { createLink, resolveLink } from '../services/link.service.js';
 import type { CreateLinkInput } from '../services/link.schema.js';
+
+const CODE_PATTERN = /^[0-9A-Za-z_-]{1,32}$/;
 
 export async function createLinkHandler(req: Request, res: Response) {
     const { url } = req.body as CreateLinkInput;
@@ -11,4 +13,22 @@ export async function createLinkHandler(req: Request, res: Response) {
         shortUrl: `${env.APP_BASE_URL}/${link.code}`,
         originalUrl: link.original_url,
     });
+}
+
+export async function redirectHandler(req: Request, res: Response, next: NextFunction) {
+    const code = req.params.code as string;
+
+    if (!CODE_PATTERN.test(code)) return next();
+
+    const result = await resolveLink(code);
+
+    switch (result.status) {
+        case 'found':
+            res.set('Cache-Control', 'no-store');
+            return res.redirect(302, result.url);
+        case 'gone':
+            return res.status(410).json({ error: 'this link has expired os disabled' });
+        case 'not found':
+            return res.status(404).json({ error: 'link not found' });
+    }
 }
