@@ -29,6 +29,6 @@ export async function redirectHandler(req: Request, res: Response, next: NextFun
         case 'gone':
             return res.status(410).json({ error: 'this link has expired os disabled' });
         case 'not found':
-            return res.status(404).json({ error: 'Link not founf' });
+            return res.status(404).json({ error: 'link not found' });
     }
 }
