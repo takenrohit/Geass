@@ -3,7 +3,6 @@ import request from 'supertest';
 import { app } from '../src/app.js';
 import { pool } from '../src/config/db.js';
 import { redis } from '../src/config/redis.js';
-import { afterEach } from 'node:test';
 
 const TARGET = 'https://redirect-test.example/target';
 
