@@ -1,4 +1,3 @@
-import { date } from "zod";
 import { insertLink, findLink, type LinkRow } from "../db/queries/links.js";
 import { generateCode } from "./code.service.js";
 

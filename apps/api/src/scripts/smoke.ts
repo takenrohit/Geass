@@ -10,7 +10,7 @@ console.log('found:', found);
 
 try {
     await insertLink(code, 'https://test.com');
-} catch (err: any) {
-    console.log('duplicate rejected, pg error code:', err.code);
+} catch (err) {
+    console.log('duplicate rejected, pg error code:', (err as { code?: string }).code);
 }
 await pool.end();
