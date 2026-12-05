@@ -25,7 +25,7 @@ app.get('/health', async (req: Request, res: Response) => {
 });
 
 app.use('/api/links', linksRouter);
-app.use('api/auth', authRouter);
+app.use('/api/auth', authRouter);
 app.use(redirectRouter);
 app.use(notFound);
 app.use(errorHandler);
