@@ -1,11 +1,7 @@
 import { insertLink, findLink, type LinkRow } from "../db/queries/links.js";
 import { generateCode } from "./code.service.js";
-
+import { isUniqueViolation } from "../db/errors.js";
 const MAX_ATTEMPTS = 5;
-
-function isUniqueViolation(err: unknown): boolean {
-    return typeof err === 'object' && err !== null && 'code' in err && err.code === '23505';
-}
 
 export async function createLink(url: string, userId: string | null = null): Promise<LinkRow> {
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
