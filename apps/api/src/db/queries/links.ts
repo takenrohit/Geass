@@ -30,3 +30,19 @@ export async function findLink(code: string): Promise<LinkRow | null> {
     );
     return rows[0] ?? null;
 }
+
+export async function listLinksByUser(userId: string): Promise<LinkRow[]> {
+    const { rows } = await pool.query<LinkRow>(
+        `SELECT * FROM links WHERE user_id = $1 ORDER BY created_at DESC`,
+        [userId],
+    );
+    return rows;
+}
+
+export async function deleteLinkForUser(id: string, userId: string): Promise<boolean> {
+    const { rowCount } = await pool.query(
+        `DELETE FROM links WHERE id = $1 AND user_id = $2`,
+        [id, userId],
+    );
+    return (rowCount ?? 0) > 0;
+}

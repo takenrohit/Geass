@@ -8,6 +8,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { redirectRouter } from "./routes/redirect.routes.js";
 import { notFound } from "./middleware/notFound.js";
 import { authRouter } from "./routes/auth.routes.js";
+import cookieParser from "cookie-parser";
 
 export const app = express();
 
@@ -24,6 +25,7 @@ app.get('/health', async (req: Request, res: Response) => {
     }
 });
 
+app.use(cookieParser());
 app.use('/api/links', linksRouter);
 app.use('/api/auth', authRouter);
 app.use(redirectRouter);
