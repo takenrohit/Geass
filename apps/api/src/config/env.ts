@@ -7,6 +7,7 @@ const schema = z.object({
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().url(),
   APP_BASE_URL: z.string().url().default('http://localhost:4000'),
+  SESSION_TTL_SECONDS: z.coerce.number().default(60 * 60 * 24 * 7),
 });
 
 export type Env = z.infer<typeof schema>;
@@ -18,3 +19,4 @@ if (!parsed.success) {
 }
 
 export const env: Env = parsed.data;
+

@@ -13,3 +13,15 @@ export class ConflictError extends AppError {
         super(409, message);
     }
 }
+
+export class UnauthorizedError extends AppError {
+    constructor(message = 'Authentication required') {
+        super(401, message);
+    }
+}
+
+export class NotFoundError extends AppError {
+    constructor(message = 'Not found') {
+        super(404, message);
+    }
+}

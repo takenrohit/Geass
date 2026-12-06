@@ -1,8 +1,11 @@
 import { Router } from 'express';
-import { createLinkHandler } from '../controllers/links.controller.js';
 import { validateBody } from '../middleware/validate.js';
 import { createLinkSchema } from '../services/link.schema.js';
+import { optionalAuth, requireAuth } from '../middleware/auth.js';
+import { createLinkHandler, listMyLinksHandler, deleteMyLinkHandler } from '../controllers/links.controller.js';
+
 
 export const linksRouter = Router();
-
-linksRouter.post('/', validateBody(createLinkSchema), createLinkHandler);
+linksRouter.post('/', optionalAuth, validateBody(createLinkSchema), createLinkHandler);
+linksRouter.get('/', requireAuth, listMyLinksHandler);
+linksRouter.delete('/:id', requireAuth, deleteMyLinkHandler);
